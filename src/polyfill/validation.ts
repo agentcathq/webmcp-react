@@ -32,7 +32,7 @@ export function isPotentiallyTrustworthyOrigin(origin: string): boolean {
 
 const TYPE_CHECKERS: Record<string, (val: unknown) => boolean> = {
   string: (val) => typeof val === "string",
-  number: (val) => typeof val === "number" && !Number.isNaN(val),
+  number: (val) => typeof val === "number" && Number.isFinite(val),
   integer: (val) => typeof val === "number" && Number.isInteger(val),
   boolean: (val) => typeof val === "boolean",
   object: (val) => typeof val === "object" && val !== null && !Array.isArray(val),

@@ -54,6 +54,15 @@ describe("validateArgs", () => {
     );
   });
 
+  it("rejects non-finite numbers (Infinity, -Infinity) for number type", () => {
+    expect(() => validateArgs({ name: "a", age: Number.POSITIVE_INFINITY }, schema)).toThrow(
+      'Invalid type for field "age": expected number',
+    );
+    expect(() => validateArgs({ name: "a", age: Number.NEGATIVE_INFINITY }, schema)).toThrow(
+      'Invalid type for field "age": expected number',
+    );
+  });
+
   it("validates integer type", () => {
     expect(() => validateArgs({ name: "a", age: 1, count: 5 }, schema)).not.toThrow();
     expect(() => validateArgs({ name: "a", age: 1, count: 5.5 }, schema)).toThrow(
